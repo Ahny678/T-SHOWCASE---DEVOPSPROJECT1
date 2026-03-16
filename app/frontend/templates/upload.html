@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Upload Image</title>
+
+    <style>
+      body {
+        background: #0b0b0b;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        background: #111;
+        padding: 40px;
+        border-radius: 10px;
+        border: 1px solid gold;
+        text-align: center;
+      }
+
+      h1 {
+        color: gold;
+        margin-bottom: 25px;
+      }
+
+      input[type="file"] {
+        margin-bottom: 20px;
+        color: white;
+      }
+
+      button {
+        background: gold;
+        color: black;
+        border: none;
+        padding: 10px 20px;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #ffd700;
+      }
+
+      a {
+        display: block;
+        margin-top: 20px;
+        color: gold;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Upload Image</h1>
+
+      <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required />
+
+        <br />
+
+        <button type="submit">Upload</button>
+      </form>
+
+      <a href="/">Back to Gallery</a>
+    </div>
+  </body>
+</html>

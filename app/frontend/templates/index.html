@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+  <head>
+    <title>T's Showcase</title>
+
+    <style>
+      body {
+        background: #0b0b0b;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+      }
+
+      header {
+        background: black;
+        padding: 20px;
+        text-align: center;
+        border-bottom: 2px solid gold;
+      }
+
+      h1 {
+        color: gold;
+        font-size: 40px;
+        margin: 0;
+      }
+
+      .upload-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: gold;
+        color: black;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 6px;
+      }
+
+      .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 30px;
+        gap: 30px;
+      }
+
+      .card {
+        background: #111;
+        border: 1px solid gold;
+        border-radius: 10px;
+        padding: 10px;
+        text-align: center;
+        width: 320px;
+      }
+
+      .card img {
+        width: 100%;
+        border-radius: 8px;
+      }
+
+      .delete-btn {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 6px 12px;
+        background: #ff4444;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+      }
+
+      .card:hover {
+        transform: scale(1.03);
+        transition: 0.2s;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>T's Showcase</h1>
+      <a class="upload-btn" href="{{ url_for('upload') }}">Upload Image</a>
+    </header>
+
+    <div class="gallery">
+      {% for image in images %}
+      <div class="card">
+        <img
+          src="{{ url_for('uploaded_file', filename=image.filename) }}"
+          alt="{{ image.filename }}"
+        />
+        <br />
+        <a class="delete-btn" href="{{ url_for('delete', id=image.id) }}"
+          >Delete</a
+        >
+      </div>
+      {% endfor %}
+    </div>
+  </body>
+</html>
