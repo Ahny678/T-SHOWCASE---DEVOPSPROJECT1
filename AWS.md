@@ -112,12 +112,46 @@ docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 
 ---
 
+## Step 4: Deploy Jenkins in Docker
+
+1. Create a Jenkinsfile in your github folder (the same place docker compose lives) and paste this in
+
+```bash
+pipeline {
+    agent any
+    stages {
+        stage('Clone Code') {
+            steps {
+                // Replace with your GitHub repository URL
+                git branch: 'main', url: '[https://github.com/your-username/your-repo.git](https://github.com/your-username/your-repo.git)'
+            }
+        }
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t flask-app:latest .'
+            }
+        }
+        stage('Deploy with Docker Compose') {
+            steps {
+                // Stop existing containers if they are running
+                sh 'docker compose down || true'
+                // Start the application, rebuilding the flask image
+                sh 'docker compose up -d --build'
+            }
+        }
+    }
+}
+```
+
+---
+
 ## Notes
 
 - Jenkins persists its data in the `jenkins_home` Docker volume.
 - Mounting the Docker socket allows Jenkins to run Docker commands from pipelines.
 - Launch Templates make your EC2 setup reproducible and versionable.
 - Consider restricting access and using HTTPS for production deployments.
+- You IP may change after a while so ensure to always reset your IP port to 'My IP' in the 22 inbound rule of your security group or you might not be able to ssh after a few days
 
 ---
 
